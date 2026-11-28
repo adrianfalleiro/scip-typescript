@@ -169,10 +169,10 @@ Object.defineProperty(DefinedConnection.prototype, 'currentVersion', {
   },
   set(value) {
 //^^^ reference typescript 6.0.3 lib/`lib.es5.d.ts`/PropertyDescriptor#set().
-//    ^^^^^ definition local 2
+//    ^^^^^ definition prototype-members 1.0.0 src/`connection.mjs`/objectLiteral1689:set().(value)
     currentVersion = value
 //  ^^^^^^^^^^^^^^ reference prototype-members 1.0.0 src/`connection.mjs`/currentVersion.
-//                   ^^^^^ reference local 2
+//                   ^^^^^ reference prototype-members 1.0.0 src/`connection.mjs`/objectLiteral1689:set().(value)
   },
 })
 
@@ -182,15 +182,15 @@ export function shadowObject(Object) {
 //              ^^^^^^^^^^^^ definition prototype-members 1.0.0 src/`connection.mjs`/shadowObject().
 //                           ^^^^^^ definition prototype-members 1.0.0 src/`connection.mjs`/shadowObject().(Object)
   function ShadowedConnection() {}
-//         ^^^^^^^^^^^^^^^^^^ definition local 3
+//         ^^^^^^^^^^^^^^^^^^ definition local 0
   Object.defineProperty(ShadowedConnection.prototype, 'notAMember', {
 //^^^^^^ reference prototype-members 1.0.0 src/`connection.mjs`/shadowObject().(Object)
-//       ^^^^^^^^^^^^^^ reference local 8
-//                      ^^^^^^^^^^^^^^^^^^ reference local 3
+//       ^^^^^^^^^^^^^^ reference local 5
+//                      ^^^^^^^^^^^^^^^^^^ reference local 0
 //                                         ^^^^^^^^^ reference typescript 6.0.3 lib/`lib.es5.d.ts`/Function#prototype.
-//                                                    ^^^^^^^^^^^^ reference local 10
+//                                                    ^^^^^^^^^^^^ reference local 7
     value: 17,
-//  ^^^^^ definition prototype-members 1.0.0 src/`connection.mjs`/value0:
+//  ^^^^^ definition prototype-members 1.0.0 src/`connection.mjs`/objectLiteral2048:value.
   })
 }
 
@@ -198,13 +198,13 @@ export function shadowObject(Object) {
 export function updateOrdinary(ordinary = { version: 6 }) {
 //              ^^^^^^^^^^^^^^ definition prototype-members 1.0.0 src/`connection.mjs`/updateOrdinary().
 //                             ^^^^^^^^ definition prototype-members 1.0.0 src/`connection.mjs`/updateOrdinary().(ordinary)
-//                                          ^^^^^^^ definition prototype-members 1.0.0 src/`connection.mjs`/version0:
+//                                          ^^^^^^^ definition prototype-members 1.0.0 src/`connection.mjs`/objectLiteral2189:version.
   ordinary.version = 7
 //^^^^^^^^ reference prototype-members 1.0.0 src/`connection.mjs`/updateOrdinary().(ordinary)
-//         ^^^^^^^ reference prototype-members 1.0.0 src/`connection.mjs`/version0:
+//         ^^^^^^^ reference prototype-members 1.0.0 src/`connection.mjs`/objectLiteral2189:version.
   ordinary['version'] = 8
 //^^^^^^^^ reference prototype-members 1.0.0 src/`connection.mjs`/updateOrdinary().(ordinary)
-//         ^^^^^^^^^ reference prototype-members 1.0.0 src/`connection.mjs`/version0:
+//         ^^^^^^^^^ reference prototype-members 1.0.0 src/`connection.mjs`/objectLiteral2189:version.
   Object.defineProperty(ordinary, 'version', { value: 9 })
 //^^^^^^ reference typescript 6.0.3 lib/`lib.es5.d.ts`/Object#
 //^^^^^^ reference typescript 6.0.3 lib/`lib.es5.d.ts`/Object.
@@ -217,39 +217,39 @@ export function updateOrdinary(ordinary = { version: 6 }) {
 export function localVersion() {
 //              ^^^^^^^^^^^^ definition prototype-members 1.0.0 src/`connection.mjs`/localVersion().
   function LocalConnection() {}
-//         ^^^^^^^^^^^^^^^ definition local 11
+//         ^^^^^^^^^^^^^^^ definition local 8
   LocalConnection.prototype['version'] = 11
-//^^^^^^^^^^^^^^^ reference local 11
+//^^^^^^^^^^^^^^^ reference local 8
 //                ^^^^^^^^^ reference typescript 6.0.3 lib/`lib.es5.d.ts`/Function#prototype.
-//                          ^^^^^^^^^ definition local 12
+//                          ^^^^^^^^^ definition local 9
 
   function LocalReplacement() {}
-//         ^^^^^^^^^^^^^^^^ definition local 13
+//         ^^^^^^^^^^^^^^^^ definition local 10
   LocalReplacement['prototype'] = { version: 12 }
-//^^^^^^^^^^^^^^^^ reference local 13
-//                 ^^^^^^^^^^^ reference local 13
-//                                  ^^^^^^^ definition local 14
+//^^^^^^^^^^^^^^^^ reference local 10
+//                 ^^^^^^^^^^^ reference local 10
+//                                  ^^^^^^^ definition local 11
 
   function LocalDefined() {}
-//         ^^^^^^^^^^^^ definition local 15
+//         ^^^^^^^^^^^^ definition local 12
   Object.defineProperty(LocalDefined.prototype, 'version', { value: 18 })
 //^^^^^^ reference typescript 6.0.3 lib/`lib.es5.d.ts`/Object#
 //^^^^^^ reference typescript 6.0.3 lib/`lib.es5.d.ts`/Object.
 //       ^^^^^^^^^^^^^^ reference typescript 6.0.3 lib/`lib.es5.d.ts`/ObjectConstructor#defineProperty().
-//                      ^^^^^^^^^^^^ reference local 15
+//                      ^^^^^^^^^^^^ reference local 12
 //                                   ^^^^^^^^^ reference typescript 6.0.3 lib/`lib.es5.d.ts`/Function#prototype.
-//                                              ^^^^^^^^^ definition local 16
+//                                              ^^^^^^^^^ definition local 13
 //                                                           ^^^^^ reference typescript 6.0.3 lib/`lib.es5.d.ts`/PropertyDescriptor#value.
   return [
     new LocalConnection().version,
-//      ^^^^^^^^^^^^^^^ reference local 11
-//                        ^^^^^^^ reference local 12
+//      ^^^^^^^^^^^^^^^ reference local 8
+//                        ^^^^^^^ reference local 9
     new LocalReplacement().version,
-//      ^^^^^^^^^^^^^^^^ reference local 13
-//                         ^^^^^^^ reference local 14
+//      ^^^^^^^^^^^^^^^^ reference local 10
+//                         ^^^^^^^ reference local 11
     new LocalDefined().version,
-//      ^^^^^^^^^^^^ reference local 15
-//                     ^^^^^^^ reference local 16
+//      ^^^^^^^^^^^^ reference local 12
+//                     ^^^^^^^ reference local 13
   ]
 }
 

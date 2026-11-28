@@ -53,7 +53,13 @@ for (const snapshotDirectory of snapshotDirectories) {
       const tsconfigJsonPath = path.join(inputRoot, 'tsconfig.json')
       const inferTsconfig = !fs.existsSync(tsconfigJsonPath)
       const output = path.join(inputRoot, 'index.scip')
-      await indexCommand([], {
+      const projects =
+        snapshotDirectory === 'object-members'
+          ? ['tsconfig.provider.json', 'tsconfig.consumer.json'].map(config =>
+              path.join(inputRoot, config)
+            )
+          : []
+      await indexCommand(projects, {
         backend,
         tsrsPath: process.env.SCIP_TEST_TSRS_PATH,
         cwd: inputRoot,
@@ -100,6 +106,39 @@ for (const snapshotDirectory of snapshotDirectories) {
           .filter(symbol => !symbol.startsWith('local '))
           .map(symbolPackage)
       )
+      if (snapshotDirectory === 'object-members') {
+        for (const document of index.documents) {
+          const localDefinitions = new Set(
+            document.occurrences
+              .filter(
+                o => (o.symbol_roles & scip.scip.SymbolRole.Definition) !== 0
+              )
+              .map(o => o.symbol)
+          )
+          assert.equal(
+            document.occurrences
+              .filter(
+                o =>
+                  o.symbol.startsWith('local ') &&
+                  !localDefinitions.has(o.symbol)
+              )
+              .map(o => ({ symbol: o.symbol, range: o.range })),
+            [],
+            `${document.relative_path} local references must have definitions in the same document`
+          )
+          assert.equal(
+            document.occurrences
+              .filter(
+                o =>
+                  indexedPackages.has(symbolPackage(o.symbol)) &&
+                  !symbolInformation.has(o.symbol)
+              )
+              .map(o => ({ symbol: o.symbol, range: o.range })),
+            [],
+            `${document.relative_path} cross-project references must resolve to indexed definitions`
+          )
+        }
+      }
       for (const document of index.documents) {
         const symbols = new Set<string>()
         const duplicateSymbols: string[] = []

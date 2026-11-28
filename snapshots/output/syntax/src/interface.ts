@@ -21,15 +21,15 @@ export function newInterface(): Interface {
 //  ^^^^^^^^ reference syntax 1.0.0 src/`interface.ts`/Interface#property.
     methodSignature(param: string): string {
 //  ^^^^^^^^^^^^^^^ reference syntax 1.0.0 src/`interface.ts`/Interface#methodSignature().
-//                  ^^^^^ definition local 5
+//                  ^^^^^ definition syntax 1.0.0 src/`interface.ts`/objectLiteral191:methodSignature().(param)
       return param
-//           ^^^^^ reference local 5
+//           ^^^^^ reference syntax 1.0.0 src/`interface.ts`/objectLiteral191:methodSignature().(param)
     },
     methodSignature2: (param: string): string => {
 //  ^^^^^^^^^^^^^^^^ reference syntax 1.0.0 src/`interface.ts`/Interface#methodSignature2.
-//                     ^^^^^ definition local 7
+//                     ^^^^^ definition local 3
       return param
-//           ^^^^^ reference local 7
+//           ^^^^^ reference local 3
     },
   }
 }

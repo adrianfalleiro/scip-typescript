@@ -71,7 +71,7 @@ export function returnStatement(): Configuration {
   }
   for (const i in { '1': 2 }) {
 //           ^ definition local 8
-//                  ^^^ definition syntax 1.0.0 src/`object-literals.ts`/`'1'0`:
+//                  ^^^ definition syntax 1.0.0 src/`object-literals.ts`/objectLiteral662:`'1'`.
     if (random() > Number.parseInt(i)) {
 //      ^^^^^^ reference syntax 1.0.0 src/`object-literals.ts`/random().
 //                 ^^^^^^ reference typescript 6.0.3 lib/`lib.es5.d.ts`/Number#

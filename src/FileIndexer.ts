@@ -23,7 +23,6 @@ import * as ts_inline from './TypeScriptInternal'
 
 export class FileIndexer {
   private localCounter = new Counter()
-  private propertyCounters: Map<string, Counter> = new Map()
   private localSymbolTable: Map<ts.Node, ScipSymbol> = new Map()
   private symbolInformation: Map<string, scip.scip.SymbolInformation> =
     new Map()
@@ -654,21 +653,27 @@ export class FileIndexer {
       return this.cached(node, symbol)
     }
 
-    if (
-      ts.isPropertyAssignment(node) ||
-      ts.isShorthandPropertyAssignment(node)
-    ) {
-      const name = node.name.getText()
-      let counter = this.propertyCounters.get(name)
-      if (!counter) {
-        counter = new Counter()
-        this.propertyCounters.set(name, counter)
-      }
+    if (ts.isObjectLiteralExpression(node)) {
+      // Object members can escape through exports or return values. Their owner
+      // must be stable across independently indexed files and projects.
       return this.cached(
         node,
         ScipSymbol.global(
           this.scipSymbol(node.getSourceFile()),
-          metaDescriptor(`${node.name.getText()}${counter.next()}`)
+          metaDescriptor(`objectLiteral${node.getStart()}`)
+        )
+      )
+    }
+
+    if (
+      ts.isPropertyAssignment(node) ||
+      ts.isShorthandPropertyAssignment(node)
+    ) {
+      return this.cached(
+        node,
+        ScipSymbol.global(
+          this.scipSymbol(node.parent),
+          termDescriptor(node.name.getText())
         )
       )
     }

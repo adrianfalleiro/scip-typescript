@@ -30,8 +30,8 @@ export function run(): string {
 //                ^^^^^^^^^^^^^^^^^ reference syntax 1.0.0 src/`property-assignment.ts`/importedShorthand.
   return propertyAssignment().a + shorthandPropertyAssignment().a
 //       ^^^^^^^^^^^^^^^^^^ reference syntax 1.0.0 src/`property-assignment.ts`/propertyAssignment().
-//                            ^ reference syntax 1.0.0 src/`property-assignment.ts`/a0:
+//                            ^ reference syntax 1.0.0 src/`property-assignment.ts`/objectLiteral48:a.
 //                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^ reference syntax 1.0.0 src/`property-assignment.ts`/shorthandPropertyAssignment().
-//                                                              ^ reference syntax 1.0.0 src/`property-assignment.ts`/a1:
+//                                                              ^ reference syntax 1.0.0 src/`property-assignment.ts`/objectLiteral134:a.
 }
 
