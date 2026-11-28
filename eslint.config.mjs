@@ -8,6 +8,21 @@ export default defineConfig(
   },
   eslint.configs.recommended,
   {
+    files: ['mcp/**/*.{cjs,mjs}'],
+    languageOptions: {
+      globals: {
+        Buffer: 'readonly',
+        process: 'readonly',
+        __dirname: 'readonly',
+        __filename: 'readonly',
+        require: 'readonly',
+        module: 'readonly',
+        console: 'readonly',
+        performance: 'readonly',
+      },
+    },
+  },
+  {
     files: ['src/**/*.{ts,mts}'],
     extends: [tseslint.configs.recommendedTypeChecked],
     languageOptions: {

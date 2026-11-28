@@ -11,6 +11,7 @@
     "eslint": "eslint --cache .",
     "build": "tsc -b .",
     "test": "tsx ./node_modules/uvu/bin.js --ignore dist",
+    "test:mcp": "npm --prefix mcp test",
     "update-snapshots": "tsx ./node_modules/uvu/bin.js --ignore dist --update-snapshots",
     "prepare": "yarn --cwd snapshots install --frozen-lockfile && yarn --cwd snapshots/input/multi-project install --frozen-lockfile && pnpm --dir snapshots/input/pnpm-workspaces install --frozen-lockfile"
   },

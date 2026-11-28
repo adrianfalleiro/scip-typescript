@@ -1,0 +1,21 @@
+{
+  "name": "@adrianfalleiro/scip-graph-mcp",
+  "version": "0.7.1",
+  "private": true,
+  "description": "Read-only SCIP graph MCP server with symbol selectors and budgeted context packets",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test *.checks.cjs",
+    "codex": "node codex.cjs",
+    "index:prepare": "node prepare.cjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7",
+    "typescript": "^6.0.3"
+  }
+}

@@ -28,7 +28,7 @@ queries and still parses syntax in JavaScript.
 ### Installation
 
 ```sh
-git clone --branch codex/tsrs-migration https://github.com/adrianfalleiro/scip-typescript.git
+git clone --branch codex/fix-object-method-symbols https://github.com/adrianfalleiro/scip-typescript.git
 cd scip-typescript
 yarn install --frozen-lockfile
 yarn build
@@ -129,6 +129,74 @@ index --no-global-caches REST_OF_THE_COMMAND`. By default, scip-typescript
 - Increase memory to the Node.js process by running scip-typescript like this
   `node --max-old-space-size=16000 "$(which scip-typescript)" index REST_OF_COMMAND`.
   Replace 16000 with an even larger number if your computer has bigger RAM.
+
+## Read-only MCP server
+
+The optional MCP server exposes one `inspect_symbol` tool for symbol context,
+call paths, caller rankings, repository hubs, batched lookups, declaration
+outlines, reference dependencies, and index status. It runs separately from the
+indexer and opens its SQLite graph read-only.
+
+From this checkout, install the server's dependencies and prepare a graph:
+
+```sh
+npm ci --prefix mcp
+node mcp/prepare.cjs prepare \
+  --source /absolute/path/to/project \
+  --output /absolute/path/to/cache/graph.sqlite
+```
+
+Preparation uses the fork's indexer and discovers `tsconfig.json` and
+`jsconfig.json` files. Repeat `--project path/to/tsconfig.json` to choose projects
+explicitly. `--backend typescript` selects the TypeScript backend. To convert an
+existing index, add `--index /absolute/path/to/index.scip`; its freshness remains
+the producer's responsibility. The output must be outside the source checkout.
+Preparation validates the source and graph, caches unchanged inputs, and replaces
+an existing graph only after the new graph passes validation.
+
+Run the server with explicit paths and Node 22.13 or newer:
+
+```sh
+SCIP_DB=/absolute/path/to/cache/graph.sqlite \
+SCIP_SOURCE_ROOT=/absolute/path/to/project \
+node mcp/server.mjs
+```
+
+Configure an MCP client to launch that command and pass both environment
+variables. MCP uses standard input/output. An optional `SCIP_LOG` path records
+query arguments, elapsed time and response sizes as JSON lines.
+
+For Codex, use the launcher with the same environment variables:
+
+```sh
+SCIP_DB=/absolute/path/to/cache/graph.sqlite \
+SCIP_SOURCE_ROOT=/absolute/path/to/project \
+node mcp/codex.cjs
+```
+
+The launcher supplies a per-session MCP configuration using its own Node
+executable. It does not edit the user's global configuration. Pass
+`--print-config-args` to inspect that configuration.
+
+Queries accept a function name and path, a path and one-based definition line,
+or a symbol ID. Numeric IDs belong to one prepared graph; reuse an exact SCIP
+symbol key or resolve the location again after rebuilding. `batch` accepts up to
+eight selectors under one shared budget. Budgeted packets enforce a UTF-8 byte
+ceiling of four times `budget_tokens`, not an exact model-token count. Check
+omissions, truncation and source validation before treating a result as complete.
+
+Call queries describe indexed static calls between named functions. Anonymous
+callbacks and tests are excluded by default. Architecture queries describe symbol
+references, including imports and types; these are not necessarily function
+calls. Runtime dispatch and callback data-flow are not inferred. Rerun preparation
+after editing source, then restart the server to open the replacement graph.
+
+```sh
+node mcp/prepare.cjs check \
+  --source /absolute/path/to/project \
+  --output /absolute/path/to/cache/graph.sqlite
+npm run test:mcp
+```
 
 ## Migrating from lsif-node
 
